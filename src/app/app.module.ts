@@ -1,14 +1,13 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { HomeComponent } from './layout/home/home.component';
 import { NotFoundComponent } from './layout/not-found/not-found.component';
-import { ListEventComponent } from './layout/list-event/list-event.component';
-import {FormsModule} from '@angular/forms';
+import { FormsModule } from '@angular/forms';  // Keep for global use
+import { EventsModule } from './features/events/events.module';  // ← ADD THIS (adjust path if needed, e.g., ./features/events/)
 
 @NgModule({
   declarations: [
@@ -17,12 +16,12 @@ import {FormsModule} from '@angular/forms';
     FooterComponent,
     HomeComponent,
     NotFoundComponent,
-    ListEventComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    FormsModule
+    FormsModule,
+    EventsModule  // ← This provides FormsModule/CommonModule to ListEventComponent
   ],
   providers: [],
   bootstrap: [AppComponent]

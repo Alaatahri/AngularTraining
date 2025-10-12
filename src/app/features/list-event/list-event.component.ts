@@ -1,24 +1,28 @@
-import {Component, OnInit} from '@angular/core';
-import {Event} from '../../models/event';
+import { Component, OnInit } from '@angular/core';
+import { Event } from '../../models/event';
+import { EventsService } from '../../shared/data/events.service';
 
 @Component({
   selector: 'app-list-event',
   templateUrl: './list-event.component.html',
-  styleUrl: './list-event.component.css'
+  styleUrls: ['./list-event.component.css']
 })
-export class ListEventComponent implements OnInit {
-  events: Event[];
-  today = new Date();
-  searchTerm = '';
-  constructor() {
-  }
-  ngOnInit() {
+export class ListEventComponent implements OnInit {  
+  events: Event[] = [];
+  today: Date = new Date(); 
+  searchTerm: string = '';
+
+  constructor(private data: EventsService) { }
+
+  ngOnInit(): void {
+    
     this.events = [
+      
       {
         id: 1,
         title: 'Angular Summit',
         description: 'Conférence sur Angular et l’écosystème front-end.',
-        date: new Date('2025-11-10'),
+        date: new Date('2025-11-10'),  
         location: 'Tunis',
         price: 50,
         organizerId: 101,
@@ -30,7 +34,7 @@ export class ListEventComponent implements OnInit {
         id: 2,
         title: 'Web Dev Days',
         description: 'Journée dédiée aux frameworks web modernes.',
-        date: new Date('2025-01-05'),
+        date: new Date('2025-01-05'), 
         location: 'Ariana',
         price: 30,
         organizerId: 102,
@@ -40,6 +44,7 @@ export class ListEventComponent implements OnInit {
       }
     ];
   }
+
   get filteredEvents(): Event[] {
     const q = this.searchTerm.trim().toLowerCase();
     return !q ? this.events : this.events.filter(e =>
