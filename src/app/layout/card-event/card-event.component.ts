@@ -1,9 +1,13 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {Eventy} from '../../../models/eventy';
-import {EventsService} from '../../../shared/data/events.service';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { EventsService } from '../../shared/data/events.service';
+import { Eventy } from '../../models/eventy';
 
 @Component({
   selector: 'app-card-event',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
   templateUrl: './card-event.component.html',
   styleUrl: './card-event.component.css'
 })
@@ -24,3 +28,4 @@ export class CardEventComponent {
     this.eventService.updateEvent(e.id,e).subscribe()
   }
 }
+

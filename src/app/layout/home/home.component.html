@@ -50,3 +50,13 @@
     </div>
   </div>
 </section>
+<!-- Top 3 événements (only displayed on home) -->
+<section class="container py-4" *ngIf="topThree.length">
+  <h3 class="mb-3">Top {{ topThree.length }} événements</h3>
+  <div class="row g-3">
+    <app-card-event class="col-md-4"
+                    *ngFor="let object of topThree"
+                    [e]="object">
+    </app-card-event>
+  </div>
+</section>

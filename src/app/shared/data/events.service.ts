@@ -6,7 +6,7 @@ import {HttpClient} from '@angular/common/http';
   providedIn: 'root'
 })
 export class EventsService {
-  urlBackend = 'http://localhost:3000/events/';
+  urlBackend = 'http://localhost:3000/events';
   constructor(private http: HttpClient) { }
   public getAllEvents(){
        return this.http.get<Eventy[]>(this.urlBackend)
